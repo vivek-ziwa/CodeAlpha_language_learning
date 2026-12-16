@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Language Learning App</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 8l6 6" />
+            <path d="M4 14l6-6 2-3" />
+            <path d="M2 5h12" />
+            <path d="M7 2h1" />
+            <path d="M22 22l-5-10-5 10" />
+            <path d="M14 18h6" />
+          </svg>
+        </div>
+        <div>
+          <h1>Language Learning</h1>
+          <p class="subtitle">Interactive Lessons, Flashcards &amp; Quizzes</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="lang-picker" for="language-select">
+          <span>Language</span>
+          <select id="language-select" aria-label="Selected language"></select>
+        </label>
+        <button type="button" class="btn btn-primary" id="open-add-card-btn">+ Add Word / Card</button>
+      </div>
+    </header>
+
+    <div class="summary-banner">
+      <div class="summary-stat">
+        <span class="stat-label">Mastery</span>
+        <strong id="banner-mastery">0%</strong>
+      </div>
+      <div class="summary-stat">
+        <span class="stat-label">Cards Mastered</span>
+        <strong id="banner-cards">0 / 0</strong>
+      </div>
+      <div class="summary-stat">
+        <span class="stat-label">Reviewed Today</span>
+        <strong id="banner-today">0</strong>
+      </div>
+      <div class="summary-stat">
+        <span class="stat-label">Avg Quiz Score</span>
+        <strong id="banner-quiz-avg">0%</strong>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Learning sections">
+      <button type="button" class="tab active" data-tab="learn">Daily Lessons &amp; Flashcards</button>
+      <button type="button" class="tab" data-tab="quiz">Practice Quiz</button>
+      <button type="button" class="tab" data-tab="progress">Progress &amp; Library</button>
+    </nav>
+
+    <main>
+      <!-- LEARN / FLASHCARDS VIEW -->
+      <section id="view-learn" class="view active">
+        <div class="filter-bar">
+          <div class="category-pills" role="group" aria-label="Category filter">
+            <button type="button" class="pill-btn active" data-category="">All Categories</button>
+            <button type="button" class="pill-btn" data-category="vocabulary">Vocabulary</button>
+            <button type="button" class="pill-btn" data-category="phrases">Phrases</button>
+            <button type="button" class="pill-btn" data-category="grammar">Grammar</button>
+          </div>
+          <div class="lesson-filter-wrap">
+            <label for="lesson-select">Lesson</label>
+            <select id="lesson-select">
+              <option value="">All Lessons</option>
+              <option value="Lesson 1">Lesson 1</option>
+              <option value="Lesson 2">Lesson 2</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard-meta-row">
+            <span id="card-counter">Card 0 of 0</span>
+            <span id="card-status-badge" class="status-badge">Learning</span>
+          </div>
+
+          <article class="flashcard" id="flashcard" tabindex="0" aria-label="Interactive flashcard">
+            <div class="flashcard-top">
+              <span class="cat-tag" id="card-category-tag">Vocabulary</span>
+              <span class="lesson-tag" id="card-lesson-tag">Lesson 1</span>
+            </div>
+
+            <div class="flashcard-body" id="flashcard-front">
+              <div class="card-term" id="card-term">Select a language to start</div>
+              <div class="card-pronunciation" id="card-pronunciation"></div>
+              <button type="button" class="btn btn-audio" id="speak-term-btn">
+                Listen Pronunciation
+              </button>
+              <p class="flip-hint">Click card or "Show Translation" to flip</p>
+            </div>
+
+            <div class="flashcard-body hidden" id="flashcard-back">
+              <div class="card-translation" id="card-translation"></div>
+              <button type="button" class="btn btn-audio btn-xs" id="speak-translation-btn">
+                Listen Translation
+              </button>
+              <div class="example-box" id="card-example-wrap">
+                <div class="example-header">
+                  <span>Example Sentence</span>
+                  <button type="button" class="btn btn-ghost btn-xs" id="speak-example-btn">Listen</button>
+                </div>
+                <p id="card-example"></p>
+              </div>
+              <p class="card-notes" id="card-notes"></p>
+            </div>
+          </article>
+
+          <div class="flashcard-controls">
+            <div class="nav-group">
+              <button type="button" class="btn btn-ghost" id="prev-card-btn">Previous</button>
+              <button type="button" class="btn btn-secondary" id="flip-card-btn">Show Translation</button>
+              <button type="button" class="btn btn-ghost" id="next-card-btn">Next</button>
+            </div>
+            <div class="review-group">
+              <button type="button" class="btn btn-warn" id="mark-learning-btn">Still Learning</button>
+              <button type="button" class="btn btn-success" id="mark-mastered-btn">Mark Mastered</button>
+            </div>
+          </div>
+        </div>
+
+        <article class="panel deck-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Lesson Cards</h2>
+              <p class="panel-sub">Click any card below to jump directly to it</p>
+            </div>
+          </div>
+          <div id="lesson-deck-list" class="deck-grid"></div>
+        </article>
+      </section>
+
+      <!-- QUIZ VIEW -->
+      <section id="view-quiz" class="view">
+        <article class="panel quiz-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Practice Test &amp; Quiz</h2>
+              <p class="panel-sub">Test your vocabulary, phrases, and grammar knowledge</p>
+            </div>
+            <div class="quiz-setup">
+              <select id="quiz-category" aria-label="Quiz category">
+                <option value="all">All Categories</option>
+                <option value="vocabulary">Vocabulary</option>
+                <option value="phrases">Phrases</option>
+                <option value="grammar">Grammar</option>
+              </select>
+              <button type="button" class="btn btn-primary" id="start-quiz-btn">Start New Quiz</button>
+            </div>
+          </div>
+
+          <div id="quiz-area">
+            <div class="empty-state">Choose a category and click <strong>Start New Quiz</strong> to test yourself!</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- PROGRESS & LIBRARY VIEW -->
+      <section id="view-progress" class="view">
+        <div class="two-col">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Category Mastery</h2>
+                <p class="panel-sub">Tracked locally in SQLite</p>
+              </div>
+            </div>
+            <div id="category-progress-list" class="progress-stack"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Recent Quiz Results</h2>
+                <p class="panel-sub">Your latest practice test scores</p>
+              </div>
+            </div>
+            <div id="quiz-history-list" class="history-stack"></div>
+          </article>
+        </div>
+
+        <article class="panel library-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Saved Study Library</h2>
+              <p class="panel-sub">Browse or remove cards for the selected language</p>
+            </div>
+            <input type="search" id="library-search" class="search-input" placeholder="Search term, translation, notes..." />
+          </div>
+          <div id="library-list" class="library-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- ADD CUSTOM CARD MODAL -->
+  <div id="add-card-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="add-card-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="add-card-title">Add Custom Word, Phrase, or Grammar Note</h2>
+        <button type="button" class="icon-btn" id="close-add-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="add-card-form" class="form-stack">
+        <div class="form-row">
+          <div class="field">
+            <label for="new-card-lang">Language</label>
+            <select id="new-card-lang" required></select>
+          </div>
+          <div class="field">
+            <label for="new-card-cat">Category</label>
+            <select id="new-card-cat" required>
+              <option value="vocabulary">Vocabulary</option>
+              <option value="phrases">Phrases</option>
+              <option value="grammar">Grammar</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="new-card-term">Word / Phrase / Grammar Rule</label>
+            <input type="text" id="new-card-term" placeholder="e.g., Buenos dias" required />
+          </div>
+          <div class="field">
+            <label for="new-card-translation">English Translation</label>
+            <input type="text" id="new-card-translation" placeholder="e.g., Good morning" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="new-card-pronunciation">Pronunciation Guide</label>
+            <input type="text" id="new-card-pronunciation" placeholder="e.g., BWEH-nohs DEE-ahs" />
+          </div>
+          <div class="field">
+            <label for="new-card-lesson">Lesson Name</label>
+            <input type="text" id="new-card-lesson" value="Custom" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="new-card-example">Example Sentence (optional)</label>
+          <input type="text" id="new-card-example" placeholder="e.g., Buenos dias, senor!" />
+        </div>
+        <div class="field">
+          <label for="new-card-notes">Grammar / Usage Notes (optional)</label>
+          <textarea id="new-card-notes" rows="2" maxlength="300" placeholder="Helpful tip or context..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Card</button>
+          <button type="button" class="btn btn-ghost" id="cancel-add-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
